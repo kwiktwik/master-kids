@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/data_model.dart';
 import '../repositories/data_repository.dart';
+import '../widgets/carousel_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -40,6 +41,9 @@ class _HomeScreenState extends State<HomeScreen> {
             itemCount: data.length,
             itemBuilder: (context, index) {
               final section = data[index];
+              if (section.lyt == 'CAROUSEL') {
+                return CarouselSection(section: section);
+              }
               return ListTile(
                 title: Text(section.lyt),
                 subtitle: Text(section.txt ?? ''),
