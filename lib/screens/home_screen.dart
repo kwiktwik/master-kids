@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/data_model.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/carousel_section.dart';
+import '../widgets/horizontal_list_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -43,6 +44,10 @@ class _HomeScreenState extends State<HomeScreen> {
               final section = data[index];
               if (section.lyt == 'CAROUSEL') {
                 return CarouselSection(section: section);
+              } else if (section.lyt == 'HP_CARDS' ||
+                  section.lyt == 'TOP_10' ||
+                  section.lyt == 'CONTINUE_WATCHING') {
+                return HorizontalListSection(section: section);
               }
               return ListTile(
                 title: Text(section.lyt),
