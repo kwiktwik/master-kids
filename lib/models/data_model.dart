@@ -3,19 +3,14 @@ class ApiResponse {
   final String message;
   final List<Section> data;
 
-  ApiResponse({
-    required this.code,
-    required this.message,
-    required this.data,
-  });
+  ApiResponse({required this.code, required this.message, required this.data});
 
   factory ApiResponse.fromJson(Map<String, dynamic> json) {
     return ApiResponse(
       code: json['code'],
       message: json['message'] ?? '',
-      data: (json['data'] as List?)
-              ?.map((e) => Section.fromJson(e))
-              .toList() ??
+      data:
+          (json['data'] as List?)?.map((e) => Section.fromJson(e)).toList() ??
           [],
     );
   }
@@ -60,7 +55,8 @@ class Section {
       autoScroll: json['autoScroll'],
       txt: json['txt'],
       ic: json['ic'],
-      cnt: (json['cnt'] as List?)
+      cnt:
+          (json['cnt'] as List?)
               ?.map((e) => ContentItem.fromJson(e))
               .toList() ??
           [],
@@ -98,7 +94,7 @@ class ContentItem {
   factory ContentItem.fromJson(Map<String, dynamic> json) {
     return ContentItem(
       id: json['id'] ?? 0,
-      img: json['img'],
+      img: json['img'] ?? json['ic'], // Map 'ic' to 'img' for categories
       txt: json['txt'],
       tpId: json['tpId'],
       isPrm: json['isPrm'],

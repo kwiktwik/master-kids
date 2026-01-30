@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/data_model.dart';
 import '../repositories/data_repository.dart';
 import '../widgets/carousel_section.dart';
+import '../widgets/category_section.dart';
 import '../widgets/horizontal_list_section.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -48,6 +49,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   section.lyt == 'TOP_10' ||
                   section.lyt == 'CONTINUE_WATCHING') {
                 return HorizontalListSection(section: section);
+              } else if (section.lyt == 'TOPIC_CARDS') {
+                return CategorySection(section: section);
               }
               return ListTile(
                 title: Text(section.lyt),
