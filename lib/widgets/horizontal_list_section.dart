@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/data_model.dart';
+import '../screens/video_feed_screen.dart';
 
 class HorizontalListSection extends StatelessWidget {
   final Section section;
@@ -47,55 +48,80 @@ class HorizontalListSection extends StatelessWidget {
             separatorBuilder: (context, index) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               final item = section.cnt[index];
-              return SizedBox(
-                width: section.lyt == 'CONTINUE_WATCHING' ? 200 : 120,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            if (item.img != null)
-                              CachedNetworkImage(
-                                imageUrl: item.img!,
-                                fit: BoxFit.cover,
-                                placeholder: (context, url) =>
-                                    Container(color: Colors.grey[200]),
-                                errorWidget: (context, url, error) =>
-                                    const Icon(Icons.error),
-                              ),
-                            if (section.lyt == 'CONTINUE_WATCHING' &&
-                                item.wtcDur != null &&
-                                item.videoDuration != null)
-                              Positioned(
-                                bottom: 0,
-                                left: 0,
-                                right: 0,
-                                child: LinearProgressIndicator(
-                                  value: item.wtcDur! / item.videoDuration!,
-                                  color: Colors.red,
-                                  backgroundColor: Colors.grey[800],
-                                  minHeight: 3,
+              return GestureDetector(
+                onTap: () {
+                  // Open Instagram-like vertical feed starting from this item (loops)
+                  final items = section.cnt;
+                  final startIndex = items.indexOf(item);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => VideoFeedScreen(
+                        allItems: items,
+                        initialIndex: startIndex,
+                      ),
+                    ),
+                  );
+                },
+                child: SizedBox(
+                  width: section.lyt == 'CONTINUE_WATCHING' ? 200 : 120,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              if (item.img != null)
+                                CachedNetworkImage(
+                                  imageUrl: item.img!,
+                                  fit: BoxFit.cover,
+                                  placeholder: (context, url) =>
+                                      Container(color: Colors.grey[200]),
+                                  errorWidget: (context, url, error) =>
+                                      const Icon(Icons.error),
+                                ),
+                              if (section.lyt == 'CONTINUE_WATCHING' &&
+                                  item.wtcDur != null &&
+                                  item.videoDuration != null)
+                                Positioned(
+                                  bottom: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: LinearProgressIndicator(
+                                    value: item.wtcDur! / item.videoDuration!,
+                                    color: Colors.red,
+                                    backgroundColor: Colors.grey[800],
+                                    minHeight: 3,
+                                  ),
+                                ),
+                              const Positioned(
+                                bottom: 8,
+                                right: 8,
+                                child: Icon(
+                                  Icons.play_circle_outline,
+                                  color: Colors.white,
+                                  size: 24,
                                 ),
                               ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      item.txt ?? '',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
+                      const SizedBox(height: 6),
+                      Text(
+                        item.txt ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
